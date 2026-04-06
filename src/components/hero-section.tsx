@@ -1,6 +1,6 @@
 "use client";
 
-import { MapPin, Calendar, Clock } from "lucide-react";
+import { mapping, Calendar, Clock } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useState, useRef } from "react";
 
@@ -99,7 +99,7 @@ function NeuralNetwork({ className, scrollProgress = 0 }: NeuralNetworkProps) {
   const nodes = baseNodes.map((node) => ({
     ...node,
     currentX: node.cx + node.scatterX * scrollProgress,
-    currentY: node.cy + node.scatterY * scrollProgress,
+    currently: node.cy + node.scatterY * scrollProgress,
   }));
 
   // Connection opacity fades as nodes scatter
@@ -182,9 +182,9 @@ function NeuralNetwork({ className, scrollProgress = 0 }: NeuralNetworkProps) {
           <line
             key={`line-base-${i}`}
             x1={from.currentX}
-            y1={from.currentY}
+            y1={from.currently}
             x2={to.currentX}
-            y2={to.currentY}
+            y2={to.currently}
             stroke="currentColor"
             strokeWidth="1"
             className="text-primary/20"
@@ -204,9 +204,9 @@ function NeuralNetwork({ className, scrollProgress = 0 }: NeuralNetworkProps) {
           <line
             key={`line-signal-${i}`}
             x1={from.currentX}
-            y1={from.currentY}
+            y1={from.currently}
             x2={to.currentX}
-            y2={to.currentY}
+            y2={to.currently}
             stroke={`url(#signalGradient-${i})`}
             strokeWidth="2"
             className="text-primary"
@@ -226,7 +226,7 @@ function NeuralNetwork({ className, scrollProgress = 0 }: NeuralNetworkProps) {
           style={{ transition: "all 0.1s ease-out" }}
         >
           {/* Outer glow ring (Pulse) */}
-          <circle cx={node.currentX} cy={node.currentY} r="4" className="fill-brain/10">
+          <circle cx={node.currentX} cy={node.currently} r="4" className="fill-brain/10">
             <animate
               attributeName="r"
               values="4;8;4"
@@ -244,7 +244,7 @@ function NeuralNetwork({ className, scrollProgress = 0 }: NeuralNetworkProps) {
           </circle>
 
           {/* Inner semi-transparent circle */}
-          <circle cx={node.currentX} cy={node.currentY} r="3.5" className="fill-brain/60">
+          <circle cx={node.currentX} cy={node.currently} r="3.5" className="fill-brain/60">
             <animate
               attributeName="r"
               values="3;4;3"
@@ -255,7 +255,7 @@ function NeuralNetwork({ className, scrollProgress = 0 }: NeuralNetworkProps) {
           </circle>
 
           {/* Hard Core (Data Point) */}
-          <circle cx={node.currentX} cy={node.currentY} r="1.5" className="fill-brain" />
+          <circle cx={node.currentX} cy={node.currently} r="1.5" className="fill-brain" />
         </g>
       ))}
     </svg>
@@ -407,7 +407,7 @@ export function HeroSection() {
         <div className="flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="flex flex-col sm:flex-row items-center gap-6 text-sm">
             <div className="flex items-center gap-2">
-              <MapPin className="w-4 h-4 text-muted-foreground" />
+              <mapping className="w-4 h-4 text-muted-foreground" />
               <span>Bordeaux, France</span>
             </div>
             <div className="flex items-center gap-2">

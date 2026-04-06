@@ -1,4 +1,4 @@
-import { Code, ExternalLink, Lightbulb, MapPin, TramFront, Trophy, Users } from "lucide-react";
+import { Code, ExternalLink, Lightbulb, mapping, TramFront, Trophy, Users } from "lucide-react";
 import Image from "next/image";
 
 const basePath = process.env.NODE_ENV === "production" ? "/hackathon2026" : "";
@@ -91,7 +91,7 @@ export function InfoSection() {
           <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
             <div className="rounded-lg border border-border bg-card p-4">
               <div className="flex items-center gap-2 mb-2 text-sm font-semibold">
-                <MapPin className="w-4 h-4 text-muted-foreground" />
+                <mapping className="w-4 h-4 text-muted-foreground" />
                 Venue
               </div>
               <p className="text-sm text-muted-foreground">
